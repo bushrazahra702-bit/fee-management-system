@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smile International Learning School Padhrar - ERP System</title>
+    <meta name="description" content="A modern, responsive fee management web application for schools.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Login View -->
+    <div id="login-view" class="view active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">
+                        <img src="logo.jpg" alt="Smile International Learning School Logo" class="app-logo">
+                    </div>
+                    <h1>Smile International Learning School Padhrar</h1>
+                    <p>Admin Portal Login</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="username" placeholder="Enter admin" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-icon">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter password (any)" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login to Dashboard</button>
+                </form>
+                <div class="login-hint">Hint: Use any username and password to enter.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App View -->
+    <div id="app-view" class="view hidden">
+
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <img src="logo.jpg" alt="Smile International Learning School Padhrar" class="sidebar-logo">
+                <h2>Smile International Learning School Padhrar</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-page="dashboard" class="active"><i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span></a></li>
+                <li><a href="#" data-page="students"><i class="fa-solid fa-users"></i> <span>Students</span></a></li>
+                <li><a href="#" data-page="receipt"><i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>Receipts</span></a></li>
+                <li><a href="#" data-page="reports"><i class="fa-solid fa-chart-pie"></i> <span>Reports</span></a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span></a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main id="main-content" class="main-content">
+            <!-- Mobile Header -->
+            <header class="top-header">
+                <button id="mobile-menu-btn" class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+                <div class="user-profile">
+                    <span>Admin User</span>
+                    <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <section id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back, here is what's happening today.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-user-graduate"></i></div>
+                        <div class="stat-info">
+                            <h3>Total Students</h3>
+                            <p id="stat-total-students">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-money-bill-wave"></i></div>
+                        <div class="stat-info">
+                            <h3>Collected Fees</h3>
+                            <p id="stat-collected-fees">₨0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3>Pending Fees</h3>
+                            <p id="stat-pending-fees">₨0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3>Monthly Income</h3>
+                            <p id="stat-monthly-income">₨0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-widgets">
+                    <div class="widget recent-payments">
+                        <h3>Recent Payments</h3>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Class</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-payments-tbody">
+                                    <!-- Dynamic content -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students Management Page -->
+            <section id="students-page" class="page hidden">
+                <div class="page-header">
+                    <h1>Student Management</h1>
+                    <button id="add-student-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add
+                        Student</button>
+                </div>
+
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-student" placeholder="Search by name, class or ID...">
+                    </div>
+                    <div class="filter-box">
+                        <select id="filter-status">
+                            <option value="all">All Status</option>
+                            <option value="paid">Paid</option>
+                            <option value="unpaid">Unpaid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="main-card">
+                    <div class="table-responsive">
+                        <table class="data-table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Phone</th>
+                                    <th>Class</th>
+                                    <th>Total Fee</th>
+                                    <th>Concession</th>
+                                    <th>Payable</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-tbody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Receipts Page -->
+            <section id="receipt-page" class="page hidden">
+                <div class="page-header">
+                    <h1>Fee Receipt Generation</h1>
+                </div>
+
+                <div class="receipt-generator-container">
+                    <div class="main-card generate-receipt-form">
+                        <h3>Select Student</h3>
+                        <div class="form-group">
+                            <label for="receipt-student">Student</label>
+                            <select id="receipt-student" class="form-control">
+                                <option value="">-- Select a student --</option>
+                                <!-- Dynamic -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="receipt-month">For Month</label>
+                            <select id="receipt-month" class="form-control">
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-method">Payment Method</label>
+                            <select id="payment-method" class="form-control">
+                                <option value="Cash">Cash</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Card">Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="display:none;" id="payment-amount-group">
+                            <label for="payment-amount">Payment Amount (₨)</label>
+                            <input type="number" id="payment-amount" class="form-control" min="0">
+                        </div>
+                        <button id="generate-receipt-btn" class="btn btn-primary">Generate Receipt</button>
+                    </div>
+
+                    <div id="receipt-preview" class="main-card receipt-preview hidden">
+                        <div class="receipt-header">
+                            <img src="logo.jpg" alt="Smile International Learning School" class="receipt-logo">
+                            <h2>Smile International Learning School Padhrar</h2>
+                            <p>Seek The Manners of Life</p>
+                            <p>Phone: +1 234 567 8900</p>
+                        </div>
+                        <h3 class="receipt-title">FEE RECEIPT</h3>
+                        <div class="receipt-details">
+                            <div class="receipt-row"><strong>Receipt No:</strong> <span id="rec-no"></span></div>
+                            <div class="receipt-row"><strong>Date:</strong> <span id="rec-date"></span></div>
+                            <div class="receipt-row"><strong>Student ID:</strong> <span id="rec-id"></span></div>
+                            <div class="receipt-row"><strong>Student Name:</strong> <span id="rec-name"></span></div>
+                            <div class="receipt-row"><strong>Class:</strong> <span id="rec-class"></span></div>
+                            <div class="receipt-row"><strong>Fee Month:</strong> <span id="rec-month"></span></div>
+                        </div>
+
+                        <table class="receipt-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Fee</td>
+                                    <td id="rec-total-fee"></td>
+                                </tr>
+                                <tr>
+                                    <td>Concession</td>
+                                    <td id="rec-concession"></td>
+                                </tr>
+                                <tr>
+                                    <td>Payable Fee</td>
+                                    <td id="rec-payable"></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th>Paid Amount (<span id="rec-method"></span>)</th>
+                                    <th id="rec-paid"></th>
+                                </tr>
+                                <tr>
+                                    <th class="text-red">Remaining Balance</th>
+                                    <th id="rec-balance" class="text-red"></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <div class="receipt-footer">
+                            <p>Thank you for the payment!</p>
+                            <p class="signature-line">Authorized Signature</p>
+                        </div>
+                        <div class="d-flex gap-2 mt-2 receipt-actions-wrapper">
+                            <button id="print-receipt-btn" class="btn btn-secondary flex-1"><i
+                                    class="fa-solid fa-print"></i> Print Invoice</button>
+                            <button id="whatsapp-receipt-btn" class="btn btn-success flex-1"><i
+                                    class="fa-brands fa-whatsapp"></i> Share on WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-card mt-2">
+                    <h3>Saved Receipts History</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Receipt No</th>
+                                    <th>Date</th>
+                                    <th>Student</th>
+                                    <th>Month</th>
+                                    <th>Paid Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="receipt-history-tbody">
+                                <!-- Dynamic content -->
+                                <tr>
+                                    <td colspan="6" style="text-align:center;">No saved receipts</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section id="reports-page" class="page hidden">
+                <div class="page-header">
+                    <h1>Financial Reports</h1>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info w-100">
+                            <h3>Total Collections (YTD)</h3>
+                            <p id="report-total" class="text-blue">₨0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info w-100">
+                            <h3>Defaulters (Unpaid)</h3>
+                            <p id="report-defaulters" class="text-red">0 Students</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-card mt-2">
+                    <h3>Unpaid Students List</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Class</th>
+                                    <th>Pending Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="defaulters-tbody">
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add/Edit Student Modal -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Student</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="student-form">
+                <input type="hidden" id="student-id">
+                <div class="form-group">
+                    <label for="student-name">Full Name</label>
+                    <input type="text" id="student-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-phone">Phone Number</label>
+                    <input type="text" id="student-phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-class">Class/Grade</label>
+                    <input type="text" id="student-class" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="monthly-fee">Total Monthly Fee (₨)</label>
+                    <input type="number" id="monthly-fee" class="form-control" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="concession-fee">Concession / Discount (₨)</label>
+                    <input type="number" id="concession-fee" class="form-control" value="0" min="0">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
