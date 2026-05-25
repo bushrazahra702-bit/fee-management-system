@@ -1,3 +1,7 @@
+
+const PROJECT_URL ="https://kmpnwvzxvvhyyryogpad.supabase.co/rest/v1/";
+const API_KEY = "https://kmpnwvzxvvhyyryogpad.supabase.co/rest/v1/qO";
+
 // Data state initialized from localStorage or defaults
 let students = JSON.parse(localStorage.getItem('edufee_students')) || [];
 let payments = JSON.parse(localStorage.getItem('edufee_payments')) || [];
